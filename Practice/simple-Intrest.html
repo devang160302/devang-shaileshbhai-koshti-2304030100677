@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interest Calculator</title>
+</head>
+<body>
+    <h1>Interest Calculator</h1>
+    
+    <h2>Simple Interest Calculator</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <td><label>Principal Amount ($):</label></td>
+            <td><input type="number" id="siPrincipal" value="1000"></td>
+        </tr>
+        <tr>
+            <td><label>Rate of Interest (% per year):</label></td>
+            <td><input type="number" id="siRate" value="5" step="0.01"></td>
+        </tr>
+        <tr>
+            <td><label>Time Period (years):</label></td>
+            <td><input type="number" id="siTime" value="2" step="0.1"></td>
+        </tr>
+        <tr>
+            <td colspan="2"><button onclick="calculateSI()">Calculate Simple Interest</button></td>
+        </tr>
+    </table>
+    <br>
+    <div id="siResult"></div>
+    
+    <hr>
+    
+    <h2>Compound Interest Calculator</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <td><label>Principal Amount ($):</label></td>
+            <td><input type="number" id="ciPrincipal" value="1000"></td>
+        </tr>
+        <tr>
+            <td><label>Rate of Interest (% per year):</label></td>
+            <td><input type="number" id="ciRate" value="5" step="0.01"></td>
+        </tr>
+        <tr>
+            <td><label>Time Period (years):</label></td>
+            <td><input type="number" id="ciTime" value="2" step="0.1"></td>
+        </tr>
+        <tr>
+            <td><label>Compounding Frequency:</label></td>
+            <td>
+                <select id="ciFrequency">
+                    <option value="1">Annually</option>
+                    <option value="2">Semi-Annually</option>
+                    <option value="4" selected>Quarterly</option>
+                    <option value="12">Monthly</option>
+                    <option value="365">Daily</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"><button onclick="calculateCI()">Calculate Compound Interest</button></td>
+        </tr>
+    </table>
+    <br>
+    <div id="ciResult"></div>
+
+    <script>
+        function calculateSI() {
+            const p = parseFloat(document.getElementById('siPrincipal').value);
+            const r = parseFloat(document.getElementById('siRate').value);
+            const t = parseFloat(document.getElementById('siTime').value);
+            
+            if (isNaN(p) || isNaN(r) || isNaN(t) || p <= 0 || r <= 0 || t <= 0) {
+                document.getElementById('siResult').innerHTML = '<b>Please enter valid positive numbers</b>';
+                return;
+            }
+            
+            // Simple Interest Formula: SI = (P * R * T) / 100
+            const si = (p * r * t) / 100;
+            const totalAmount = p + si;
+            
+            document.getElementById('siResult').innerHTML = `
+                <h3>Results:</h3>
+                <table border="1" cellpadding="10">
+                    <tr><td><b>Principal Amount:</b></td><td>$${p.toFixed(2)}</td></tr>
+                    <tr><td><b>Simple Interest:</b></td><td>$${si.toFixed(2)}</td></tr>
+                    <tr><td><b>Total Amount:</b></td><td>$${totalAmount.toFixed(2)}</td></tr>
+                </table>
+            `;
+        }
+        
+        function calculateCI() {
+            const p = parseFloat(document.getElementById('ciPrincipal').value);
+            const r = parseFloat(document.getElementById('ciRate').value);
+            const t = parseFloat(document.getElementById('ciTime').value);
+            const n = parseFloat(document.getElementById('ciFrequency').value);
+            
+            if (isNaN(p) || isNaN(r) || isNaN(t) || p <= 0 || r <= 0 || t <= 0) {
+                document.getElementById('ciResult').innerHTML = '<b>Please enter valid positive numbers</b>';
+                return;
+            }
+            
+            // Compound Interest Formula: A = P(1 + r/n)^(nt)
+            const amount = p * Math.pow((1 + (r / 100) / n), n * t);
+            const ci = amount - p;
+            
+            document.getElementById('ciResult').innerHTML = `
+                <h3>Results:</h3>
+                <table border="1" cellpadding="10">
+                    <tr><td><b>Principal Amount:</b></td><td>$${p.toFixed(2)}</td></tr>
+                    <tr><td><b>Compound Interest:</b></td><td>$${ci.toFixed(2)}</td></tr>
+                    <tr><td><b>Total Amount:</b></td><td>$${amount.toFixed(2)}</td></tr>
+                </table>
+            `;
+        }
+    </script>
+</body>
+</html>
